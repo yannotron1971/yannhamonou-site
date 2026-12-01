@@ -36,6 +36,21 @@ function fmtDate(d: string | null) {
   return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
+/* Related reading: two other posts from the same category, newest first,
+   topped up from the rest of the journal when the category has fewer than
+   two, plus the service page that matches the category. */
+const byNewest = (a: { entry: { publishedDate: string | null } }, b: { entry: { publishedDate: string | null } }) =>
+  (b.entry.publishedDate ?? '').localeCompare(a.entry.publishedDate ?? '');
+const otherPosts = (await reader.collections.posts.all()).filter(p => p.slug !== slug).sort(byNewest);
+const sameCategory = otherPosts.filter(p => p.entry.category === post.category);
+const related = [...sameCategory, ...otherPosts.filter(p => p.entry.category !== post.category)].slice(0, 2);
+
+const relatedServices: Record<string, { href: string; title: string }> = {
+  seo: { href: '/services/seo-aberdeen/', title: 'SEO & GEO' },
+  strategy: { href: '/services/strategy/', title: 'Marketing Strategy' },
+};
+const relatedService = relatedServices[post.category] ?? { href: '/services/', title: 'All services' };
+
 const { node: markdocNode } = await post.body();
 const transformed = Markdoc.transform(markdocNode);
 const renderedContent = Markdoc.renderers.html(transformed);
@@ -88,6 +103,31 @@ const renderedContent = Markdoc.renderers.html(transformed);
   <section class="bg-paper py-16 md:py-24">
     <Container>
       <div class="prose-signal" set:html={renderedContent} />
+    </Container>
+  </section>
+
+  <!-- Related reading: hairline rows, no headings so the post outline stays the same -->
+  <section aria-label="Related reading" class="border-t border-ink bg-paper py-16 md:py-20">
+    <Container class="grid gap-8 lg:grid-cols-12 lg:gap-6">
+      <Text size="sm" tone="secondary" class="lg:col-span-3">Related reading</Text>
+      <ul class="border-b border-ink lg:col-span-8 lg:col-start-5" role="list">
+        {related.map(p => (
+          <li class="border-t border-ink">
+            <a href={`/journal/${p.slug}/`} class="group block py-6 transition-colors duration-200 hover:bg-stone">
+              <Text as="span" size="sm" tone="secondary" class="block">
+                {categoryLabels[p.entry.category ?? ''] ?? p.entry.category}{p.entry.publishedDate ? ` · ${fmtDate(p.entry.publishedDate)}` : ''}
+              </Text>
+              <Heading as="span" size="sm" class="mt-2 block decoration-signal decoration-2 underline-offset-4 group-hover:underline">{p.entry.title}</Heading>
+            </a>
+          </li>
+        ))}
+        <li class="border-t border-ink">
+          <a href={relatedService.href} class="group block py-6 transition-colors duration-200 hover:bg-stone">
+            <Text as="span" size="sm" tone="secondary" class="block">Service</Text>
+            <Heading as="span" size="sm" class="mt-2 block decoration-signal decoration-2 underline-offset-4 group-hover:underline">{relatedService.title}</Heading>
+          </a>
+        </li>
+      </ul>
     </Container>
   </section>
 
