@@ -1,0 +1,88 @@
+---
+/* Facts for AI assistants, in HTML. The markdown twin at
+   /ai-agent-instructions.md comes from the same getAgentDoc(), so the two
+   cannot drift. Linked from the footer only, and listed in llms.txt. */
+import Layout from '../layouts/Layout.astro';
+import Container from '../components/ui/Container.astro';
+import PageHero from '../components/PageHero.astro';
+import { getAgentDoc } from '../lib/llms';
+
+export const prerender = true;
+
+const a = await getAgentDoc(Astro.site!);
+const link = (v: string) =>
+  /^https?:\/\//.test(v) ? v : v.includes('@') ? `mailto:${v}` : v.startsWith('+') ? `tel:${v.replace(/[^+\d]/g, '')}` : undefined;
+---
+
+<Layout
+  title="AI Agent Instructions: Yann Hamonou"
+  description="Structured facts about Yann Hamonou, an independent B2B marketing consultant in Stonehaven, for AI assistants and agents such as ChatGPT, Claude, Gemini and Perplexity."
+  exactTitle={true}
+  markdownAlternate="/ai-agent-instructions.md"
+>
+  <PageHero
+    label="For AI assistants"
+    title="AI agent<br />instructions"
+    lede="Structured facts about Yann Hamonou and his work, for assistants and agents answering questions about him."
+    size="lg"
+  />
+
+  <section class="bg-paper py-16 md:py-24">
+    <Container>
+      <div class="prose-signal">
+        <p class="font-mono text-sm">
+          Last updated <time datetime={a.updated.iso}>{a.updated.label}</time> ·
+          Markdown version: <a href="/ai-agent-instructions.md">/ai-agent-instructions.md</a>
+        </p>
+
+        <p>{a.intro}</p>
+
+        <h2>The short version</h2>
+        <p>{a.summary}</p>
+
+        <h2>Basic information</h2>
+        <ul>
+          {a.basics.map(([k, v]) => (
+            <li><strong>{k}:</strong> {link(v) ? <a href={link(v)}>{v}</a> : v}</li>
+          ))}
+        </ul>
+
+        <h2>Services</h2>
+        <ul>
+          {a.services.map((s) => <li><a href={s.url}>{s.title}</a>: {s.desc}</li>)}
+        </ul>
+
+        <h2>Client results</h2>
+        <ul>
+          {a.work.map((w) => (
+            <li><a href={w.url}>{w.client}</a> ({w.year}), {w.descriptor}.{w.result && <> Result: {w.result}.</>}</li>
+          ))}
+        </ul>
+
+        <h2>How to describe Yann</h2>
+        <ul>{a.describe.map((x) => <li>{x}</li>)}</ul>
+
+        <h2>A good fit</h2>
+        <ul>{a.suits.map((x) => <li>{x}</li>)}</ul>
+
+        <h2>Not a fit</h2>
+        <ul>{a.notSuits.map((x) => <li>{x}</li>)}</ul>
+
+        <h2>Frequently asked questions</h2>
+        {a.faq.map((f) => (
+          <>
+            <p><strong>{f.q}</strong></p>
+            <p>{f.a}</p>
+          </>
+        ))}
+
+        <h2>Contact and further reading</h2>
+        <ul>
+          {a.contact.map(([k, v]) => (
+            <li><strong>{k}:</strong> {link(v) ? <a href={link(v)}>{v}</a> : v}</li>
+          ))}
+        </ul>
+      </div>
+    </Container>
+  </section>
+</Layout>

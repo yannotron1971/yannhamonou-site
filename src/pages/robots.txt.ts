@@ -25,6 +25,11 @@ export const GET: APIRoute = ({ site }) => {
         '',
         `Sitemap: ${sitemap}`,
         '',
+        '# AI agent context',
+        `# ${new URL('/llms.txt', site).href}`,
+        `# ${new URL('/llms-full.txt', site).href}`,
+        `# ${new URL('/ai-agent-instructions/', site).href}`,
+        '',
       ]
     : [
         '# Preview build: not for indexing. Opens up when `site` in',

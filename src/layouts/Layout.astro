@@ -23,6 +23,8 @@ interface Props {
   author?: string;
   tags?: string[];
   breadcrumbs?: { name: string; item: string }[];
+  /** Path of a markdown twin of this page, declared as rel=alternate in the head. */
+  markdownAlternate?: string;
   /** Retired with the Edge design. Still accepted so no page breaks on it. */
   field?: boolean;
 }
@@ -41,6 +43,7 @@ const {
   author = 'Yann Hamonou',
   tags = [],
   breadcrumbs,
+  markdownAlternate,
 } = Astro.props;
 
 const brand = 'Yann Hamonou';
@@ -96,6 +99,7 @@ const ogImageUrl = ogImage
          content as these pages (src/lib/llms.ts). Agents mostly find it by
          following a link like this rather than guessing the URL. -->
     <link rel="alternate" type="text/markdown" title="Site summary for AI agents" href="/llms.txt" />
+    {markdownAlternate && <link rel="alternate" type="text/markdown" title="This page as markdown" href={markdownAlternate} />}
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
