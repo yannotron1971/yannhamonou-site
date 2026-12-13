@@ -287,6 +287,32 @@
   from { transform: translateY(6%); }
 }
 
+/* Page transitions: moving between pages, the orange disc travels from its
+   place on the old page to its place on the new one, the header holds still
+   and the rest crossfades. Cross-document view transitions, so no router;
+   browsers without them load the next page as before. The head script in
+   Layout.astro keeps the disc still when it is off screen and stops the new
+   page's hero entrance from playing on top of the move.
+   Snapshots ignore the clipping of their ancestors, so the half-sun clips
+   itself, and the homepage photograph is named too so it stays in front of
+   the sun while both move. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  #site-header { view-transition-name: site-header; }
+  .hero-sun { view-transition-name: signal-disc; }
+  .vt-home-photo { view-transition-name: home-photo; }
+}
+.hero-sun-half { clip-path: inset(0 0 50% 0); }
+::view-transition-group(signal-disc),
+::view-transition-group(home-photo) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease-settle);
+}
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.3s; }
+html[data-vt-arrival] .hero-sun,
+html[data-vt-arrival] .hero-settle { animation: none; }
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }

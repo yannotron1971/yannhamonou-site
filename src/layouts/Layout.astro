@@ -116,6 +116,27 @@ const ogImageUrl = ogImage
       rel="stylesheet"
     />
 
+    <!-- Page transitions (global.css). The disc only travels when it is on
+         screen at both ends, and a page reached through a transition skips
+         its own hero entrance so the two motions do not stack. Inline in the
+         head because pagereveal fires before the first frame. -->
+    <script is:inline>
+      (function () {
+        function placeSun() {
+          var sun = document.querySelector('.hero-sun');
+          if (!sun) return;
+          sun.style.viewTransitionName = '';
+          var r = sun.getBoundingClientRect();
+          if (!(r.width > 0 && r.bottom > 0 && r.top < innerHeight)) sun.style.viewTransitionName = 'none';
+        }
+        addEventListener('pageswap', function (e) { if (e.viewTransition) placeSun(); });
+        addEventListener('pagereveal', function (e) {
+          if (!e.viewTransition) return;
+          document.documentElement.setAttribute('data-vt-arrival', '');
+          placeSun();        });
+      })();
+    </script>
+
     <!-- Search Console ownership token, carried over from the Webflow site so
          the https://www.yannhamonou.com/ property stays verified after cutover. -->
     <meta name="google-site-verification" content="UZ6u5-sAivzTPnVsVz0f7tgkXhoSfdprPor9i4-MiP0" />
