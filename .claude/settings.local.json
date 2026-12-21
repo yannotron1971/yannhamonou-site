@@ -12,5 +12,8 @@
       "Bash(node -e \"const {createReader} = require\\('@keystatic/core/reader'\\); \")",
       "WebFetch(domain:www.yannhamonou.com)"
     ]
-  }
+  },
+  "enabledMcpjsonServers": [
+    "graft"
+  ]
 }
