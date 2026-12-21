@@ -78,7 +78,7 @@ As built on 25 November 2026. Tokens live in `src/styles/global.css`, which wins
 
 **Creative North Star: "The Signal Poster"**
 
-A Swiss poster printed on light paper. Heavy Archivo headlines, one orange, black-and-white photographs of north-east Scotland, sharp corners and 1px ink hairlines. The orange disc is the only ornament: a sun behind Marischal College on the homepage, a half-sun on the horizon of inner pages, and a disc overlapping a circular photo elsewhere.
+A Swiss poster printed on light paper. Heavy Archivo headlines, one orange, black-and-white photographs of north-east Scotland, sharp corners and 1px ink hairlines. The orange disc is the only ornament: a sun behind Marischal College on the homepage, a half-sun on the horizon of inner pages, and a disc overlapping a circular photo elsewhere. It works by being rare: a list of rows shares one disc.
 
 Pages are stacks of full-width bands separated by hairlines. Paper is the default ground, stone marks a statement, and most pages close on a full orange band with one action. Content sits in a 1360px container with 20, 32 or 40px side padding, on a 12-column grid from 1024px.
 
@@ -154,7 +154,7 @@ Flat. Depth comes from hairlines, ground changes and the overlap of photo and di
 - **Label:** "Book a free consultation" for links to the enquiry form, and "Request my consultation" to submit it. "Book a call" is the short form in the phone header. Audit offers keep their own audit label.
 
 ### Cards / Containers
-- **Service row:** numeral, title, thin arrow, circular photo meeting an orange disc. The row turns stone on hover.
+- **Service row:** numeral, title, thin arrow, circular photo. The row turns stone on hover. On the homepage the six rows share one travelling disc; on `/services/` each row still has its own.
 - **Case plate** (homepage proof): image, orange figure, caption, hairline, client name and a link stretched over the plate. A matching quote sits above that link so it stays selectable. Product diagrams are multiplied onto stone.
 - **Journal card:** 3:2 greyscale cover, category, title.
 
@@ -175,9 +175,10 @@ Headline and lede on the left. On the right, a circular photo with a disc, or th
 - **Hero entrance:** CSS, once on load.
 - **Hero sun:** one scroll-linked moment per page. It sinks behind Marischal College on the homepage and below the horizon on inner pages without a photo. The wrapper moves, with a linear scrub.
 - **Reading progress** (`ReadingProgress.astro`): on journal posts, a small sun travels along the header line while the article is being read.
-- **Service rows:** the disc eclipses its photo on hover (mouse) or keyboard focus, 450ms in and 300ms out.
+- **Travelling disc** (homepage service rows, `data-travel`): one disc glides to the row that is pointed at or has keyboard focus, 500ms, and eclipses its photo. It stays on the last row. Without a mouse it steps to the row crossing the middle of the screen; it never tracks the scroll. Under reduced motion it changes row without gliding.
+- **Service rows on `/services/`:** the disc eclipses its photo on hover (mouse) or keyboard focus, 450ms in and 300ms out.
 - **Count-up:** `data-count` figures, once, when fully in view.
-- Nothing is hidden waiting for a script, nothing reveals on scroll, and nothing loops. All of it is off under `prefers-reduced-motion`.
+- Nothing is hidden waiting for a script, nothing reveals on scroll, and nothing loops. All movement is off under `prefers-reduced-motion`.
 
 ## 6. Do's and Don'ts
 

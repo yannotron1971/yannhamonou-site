@@ -1,9 +1,11 @@
-/* Signal Poster motion. Two things need a script:
-     [data-sun]    hero suns sink as the page scrolls past them
-     [data-count]  numbers count up once, when fully in view
+/* Signal Poster motion. Three things need a script:
+     [data-sun]     hero suns sink as the page scrolls past them
+     [data-count]   numbers count up once, when fully in view
+     [data-travel]  one disc moves between the rows of a list
 
-   Both start from the finished page, so without JavaScript or with
-   prefers-reduced-motion everything simply stands. Hero entrances and hover
+   All start from the finished page, so without JavaScript everything simply
+   stands. With prefers-reduced-motion the suns and numbers stand too, and the
+   travelling disc changes row without gliding. Hero entrances and hover
    states are CSS, in global.css. */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -60,7 +62,75 @@ function countUp(el: HTMLElement) {
   });
 }
 
+/* One disc for a whole list. It goes to the row that is pointed at or has
+   keyboard focus, and stays on the last one. Without a mouse it steps to the
+   row crossing the middle of the screen. This only picks the row; the glide
+   is a CSS transition on .travel-disc, so it can change course midway. */
+function setTravel(list: HTMLElement) {
+  const disc = list.querySelector<HTMLElement>('.travel-disc');
+  const stops = [...list.querySelectorAll<HTMLElement>('[data-travel-stop]')];
+  if (!disc || stops.length < 2) return;
+  const rows = stops.map((stop) => stop.closest('li') as HTMLElement);
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+  let at = 0;
+  let hovered = -1;
+  let focused = -1;
+
+  const place = () => {
+    const y = stops[at].getBoundingClientRect().top - stops[0].getBoundingClientRect().top;
+    disc.style.setProperty('--travel', `${y}px`);
+  };
+  const update = () => {
+    const target = hovered >= 0 ? hovered : focused;
+    if (target >= 0) at = target;
+    disc.toggleAttribute('data-engaged', target >= 0);
+    place();
+  };
+
+  rows.forEach((row, i) => {
+    row.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      hovered = i;
+      update();
+    });
+    row.addEventListener('pointerleave', () => {
+      if (hovered !== i) return;
+      hovered = -1;
+      update();
+    });
+    row.addEventListener('focusin', (e) => {
+      if (!(e.target as HTMLElement).matches(':focus-visible')) return;
+      focused = i;
+      update();
+    });
+    row.addEventListener('focusout', () => {
+      if (focused !== i) return;
+      focused = -1;
+      update();
+    });
+  });
+
+  const middle = new IntersectionObserver((entries) => {
+    if (mouse.matches) return;
+    const entry = entries.find((e) => e.isIntersecting);
+    if (!entry) return;
+    at = rows.indexOf(entry.target as HTMLElement);
+    update();
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  rows.forEach((row) => middle.observe(row));
+
+  // Row heights change with the window, so follow them without a glide.
+  new ResizeObserver(() => {
+    disc.setAttribute('data-still', '');
+    place();
+    void disc.offsetWidth;
+    disc.removeAttribute('data-still');
+  }).observe(list);
+}
+
 function init() {
+  document.querySelectorAll<HTMLElement>('[data-travel]').forEach(setTravel);
+
   gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     setSuns(document);
     // .count belongs to the Keelson concept page, which runs its own.

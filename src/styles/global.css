@@ -263,7 +263,20 @@
     animation: hero-settle 1.2s var(--ease-out-poster) 0.35s both;
   }
 }
-/* Service rows: the disc rests over part of its photo and eclipses it when the
+/* Homepage service rows share one disc. signal-motion.ts sets --travel (the
+   distance from the first row) and data-engaged (a row is pointed at or
+   focused, so the disc covers its photo). At rest it sits 30.4% to the right,
+   the same overlap as .service-disc. The outer element carries the blend,
+   because a transformed parent would isolate it. */
+.travel-disc { transform: translateY(var(--travel, 0px)); }
+.travel-disc > span { transform: translateX(30.4%); }
+@media (prefers-reduced-motion: no-preference) {
+  .travel-disc { transition: transform 500ms var(--ease-settle); }
+  .travel-disc > span { transition: transform 300ms var(--ease-settle); }
+  .travel-disc[data-engaged] > span { transform: none; transition-duration: 450ms; }
+  .travel-disc[data-still] { transition: none; }
+}
+/* Service rows on /services/: the disc rests over part of its photo and eclipses it when the
    row is pointed at or focused. 72.4% is the gap between the two circles
    (42% of the pair) in disc widths (58%). */
 .service-disc { transform: translateX(-42%); }
