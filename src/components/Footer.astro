@@ -32,7 +32,7 @@ const site = [
 ---
 
 <footer class="border-t border-ink bg-paper">
-  <Container class="grid gap-10 py-14 md:grid-cols-12 md:gap-0 md:py-16">
+  <Container class="grid gap-10 py-16 md:grid-cols-12 md:gap-0 md:py-24">
     <div class="md:col-span-4 md:pr-8">
       <a href="/" aria-label="Yann Hamonou, home"><Logo /></a>
       <Text size="sm" class="mt-4 max-w-xs">
@@ -41,21 +41,21 @@ const site = [
     </div>
 
     <div class="md:col-span-3 md:border-l md:border-ink md:px-8">
-      <Text size="sm" tone="secondary" class="mb-4">Services</Text>
-      <ul class="space-y-2">
+      <Text size="sm" tone="secondary" class="mb-5">Services</Text>
+      <ul class="space-y-3">
         {services.map((l) => <li><a href={l.href} class="nav-link text-ink">{l.label}</a></li>)}
       </ul>
     </div>
 
     <div class="md:col-span-2 md:border-l md:border-ink md:px-8">
-      <Text size="sm" tone="secondary" class="mb-4">Quick links</Text>
-      <ul class="space-y-2">
+      <Text size="sm" tone="secondary" class="mb-5">Quick links</Text>
+      <ul class="space-y-3">
         {site.map((l) => <li><a href={l.href} class="nav-link text-ink">{l.label}</a></li>)}
       </ul>
     </div>
 
     <div class="md:col-span-3 md:border-l md:border-ink md:pl-8">
-      <Text size="sm" tone="secondary" class="mb-4">Get in touch</Text>
+      <Text size="sm" tone="secondary" class="mb-5">Get in touch</Text>
       <Text size="sm">Based in Stonehaven, Scotland</Text>
       <a href="tel:+447853455816" class="nav-link mt-2 inline-block text-ink">+44 (0) 785 3455816</a>
       <br />

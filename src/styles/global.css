@@ -71,6 +71,13 @@
   --text-sm: 0.8125rem;
   --text-xs: 0.75rem;
 
+  /* Line heights. Tailwind's text-* utilities carry their own and beat .t-body,
+     so the reading rhythm has to be set here to take effect. */
+  --text-5xl--line-height: 1.04;
+  --text-lg--line-height: 1.75;
+  --text-base--line-height: 1.75;
+  --text-sm--line-height: 1.65;
+
   /* Motion */
   --ease-out-poster: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
@@ -126,7 +133,7 @@
     font-family: var(--font-body);
     font-weight: 400;
     letter-spacing: -0.01em;
-    line-height: 1.6;
+    line-height: 1.75;
     text-wrap: pretty;
   }
   .t-eyebrow {
@@ -190,12 +197,12 @@
 ───────────────────────────────────────────────────────────── */
 .prose-signal {
   font-size: var(--text-lg);
-  line-height: 1.7;
+  line-height: 1.8;
   max-width: 68ch;
 }
 /* Markdoc wraps a post in <article>, so the rhythm has to reach one level in. */
 .prose-signal > * + *,
-.prose-signal > article > * + * { margin-top: 1.25em; }
+.prose-signal > article > * + * { margin-top: 1.4em; }
 .prose-signal h2,
 .prose-signal h3,
 .prose-signal h4 {
@@ -206,8 +213,8 @@
   font-stretch: 110%;
   text-wrap: balance;
 }
-.prose-signal h2 { font-size: var(--text-4xl); margin-top: 2em; }
-.prose-signal h3 { font-size: var(--text-2xl); margin-top: 1.75em; }
+.prose-signal h2 { font-size: var(--text-4xl); margin-top: 2.5em; }
+.prose-signal h3 { font-size: var(--text-2xl); margin-top: 2em; }
 .prose-signal h4 { font-size: var(--text-xl); margin-top: 1.5em; }
 .prose-signal a {
   text-decoration: underline;
@@ -219,7 +226,7 @@
 .prose-signal ul, .prose-signal ol { padding-left: 1.25em; }
 .prose-signal ul { list-style: square; }
 .prose-signal ol { list-style: decimal; }
-.prose-signal li + li { margin-top: 0.4em; }
+.prose-signal li + li { margin-top: 0.6em; }
 .prose-signal li::marker { color: var(--color-signal); }
 .prose-signal blockquote {
   border-left: 2px solid var(--color-signal);

@@ -51,7 +51,7 @@ const faqSchema = {
 
   <!-- ═══ HERO: poster headline left, orange sun and granite cut-out right ═══ -->
   <section class="relative overflow-hidden border-b border-ink bg-paper">
-    <Container class="relative grid gap-10 pt-6 sm:pt-10 md:pt-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12 lg:gap-6 lg:pt-20">
+    <Container class="relative grid gap-10 pt-6 sm:pt-10 md:pt-16 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12 lg:gap-6 lg:pt-12">
       <div class="relative z-10 flex flex-col lg:col-span-6 lg:pb-24">
         <!-- The kicker sits inside the h1: "marketing consultant" + "Aberdeen"
              is the phrase this page ranks for, so it has to stay in the h1. -->
@@ -88,7 +88,7 @@ const faqSchema = {
 
   <!-- ═══ CLIENTS ═══ -->
   <section class="border-b border-ink bg-paper">
-    <Container class="flex flex-col gap-8 py-10 lg:flex-row lg:items-center lg:gap-12">
+    <Container class="flex flex-col gap-8 py-12 lg:flex-row lg:py-16 lg:items-center lg:gap-12">
       <Text size="sm" class="shrink-0 lg:w-44">{home.clientsLabel}</Text>
       <ul class="grid min-w-0 flex-1 grid-cols-2 items-center gap-x-10 gap-y-8 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-x-8">
         {homeClients.map((c) => (
@@ -104,13 +104,13 @@ const faqSchema = {
   </section>
 
   <!-- ═══ CHALLENGES ═══ -->
-  <section class="bg-paper py-20 md:py-32" id="problem">
+  <section class="bg-paper py-20 md:py-40" id="problem">
     <Container class="grid gap-12 lg:grid-cols-12 lg:gap-6">
       <div class="lg:col-span-5">
         <Heading size="lg" class="max-w-[12ch]">{challenges.heading}</Heading>
-        <Text tone="secondary" class="mt-6 max-w-sm">{challenges.intro}</Text>
+        <Text tone="secondary" class="mt-8 max-w-sm">{challenges.intro}</Text>
       </div>
-      <ul class="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+      <ul class="grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
         {challenges.items.map((p) => (
           <li class="border-t border-ink pt-6">
             <Heading as="p" size="sm">{p}</Heading>
@@ -123,7 +123,7 @@ const faqSchema = {
   <!-- ═══ SERVICES: numeral, title, thin arrow, circle photo. One orange disc for the
        whole list: it sits in the first row and signal-motion.ts moves it ═══ -->
   <section id="services" class="scroll-mt-20 border-t border-ink bg-paper">
-    <Container class="grid gap-6 py-16 md:py-24 lg:grid-cols-12">
+    <Container class="grid gap-8 py-20 md:py-32 lg:grid-cols-12">
       <Heading size="lg" class="lg:col-span-7">{servicesIntro.heading}</Heading>
       <Text tone="secondary" class="max-w-md self-end lg:col-span-4 lg:col-start-9">{servicesIntro.intro}</Text>
     </Container>
@@ -134,13 +134,13 @@ const faqSchema = {
         return (
           <li class="border-t border-ink">
             <a href={`/services/${s.slug}/`} class="group block transition-colors duration-200 hover:bg-stone">
-              <Container class="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-6 py-8 sm:gap-x-8 md:grid-cols-12 md:gap-6 md:py-10">
+              <Container class="grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-6 py-10 sm:gap-x-8 md:grid-cols-12 md:gap-6 md:py-14">
                 <span aria-hidden="true" class="font-heading text-6xl font-extrabold leading-none tracking-[-0.05em] [font-stretch:110%] md:col-span-2">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <div class="md:col-span-5">
                   <Heading as="h3" size="md">{s.title}</Heading>
-                  <Text class="mt-3 max-w-md">{s.desc}</Text>
+                  <Text class="mt-4 max-w-md">{s.desc}</Text>
                 </div>
                 <Icon name="arrow-right" stroke={1} class="hidden size-14 transition-transform duration-300 group-hover:translate-x-2 md:col-span-2 md:block md:justify-self-center lg:size-16" />
                 {img && (
@@ -164,11 +164,11 @@ const faqSchema = {
   </section>
 
   <!-- ═══ SENIOR: stone statement band ═══ -->
-  <section class="border-t border-ink bg-stone py-20 md:py-28">
+  <section class="border-t border-ink bg-stone py-20 md:py-36">
     <Container>
       <Heading size="xl" class="max-w-[16ch]">{senior.heading}</Heading>
       <div class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-12 lg:gap-6">
-        <div class="space-y-4 lg:col-span-6">
+        <div class="space-y-6 lg:col-span-6">
           {paras(senior.body).map((p) => <Text size="lg">{p}</Text>)}
         </div>
         <Tag class="lg:col-span-3 lg:col-start-10">
@@ -179,7 +179,7 @@ const faqSchema = {
   </section>
 
   <!-- ═══ PROOF: poster figure and quote, then a plate per case study ═══ -->
-  <section id="proof" class="scroll-mt-20 border-t border-ink bg-paper py-20 md:py-32">
+  <section id="proof" class="scroll-mt-20 border-t border-ink bg-paper py-20 md:py-40">
     <Container class="grid gap-12 lg:grid-cols-12 lg:gap-6">
       <div class="lg:col-span-5">
         <p class="font-heading text-9xl font-black leading-[0.85] tracking-[-0.05em] text-signal [font-stretch:115%]">
@@ -209,7 +209,7 @@ const faqSchema = {
     <!-- Each case is a plate: photo, headline figure, client. The link at the
          foot stretches over the whole plate, so the anchor text stays the
          client's name; the quote sits above it and stays selectable. -->
-    <Container class="mt-10 grid gap-x-6 gap-y-16 md:mt-14 md:grid-cols-2 md:gap-y-20 lg:grid-cols-12 lg:gap-y-24">
+    <Container class="mt-12 grid gap-x-10 gap-y-20 md:mt-20 md:grid-cols-2 md:gap-y-24 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-32">
       {cases.map((c, i) => {
         const diagram = diagramCases.has(c.slug);
         const span = diagram ? 'lg:col-span-6' : i % 2 === 0 ? 'lg:col-span-7' : 'lg:col-span-5';
@@ -223,19 +223,19 @@ const faqSchema = {
                      class:list={['absolute h-full w-full object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0', diagram && 'mix-blend-multiply', c.slug === 'BowtieMaster' ? 'left-[-6%] top-[-6%] !h-[112%] !w-[112%] max-w-none' : 'inset-0']} />
               </div>
             )}
-            <div class="mt-6">
+            <div class="mt-8">
               <p class="font-heading text-6xl font-black leading-none tracking-[-0.04em] text-signal [font-stretch:110%]">{c.stat}</p>
               <Heading as="p" size="sm" class="mt-4 max-w-[26ch] md:min-h-[2.2em]">{c.statSub}</Heading>
-              <div class="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-ink pt-4">
+              <div class="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2 border-t border-ink pt-5">
                 <h3 class="font-heading text-xl font-extrabold tracking-tight [font-stretch:110%]">{c.client}</h3>
                 <Text size="sm" tone="secondary">{c.descriptor}</Text>
                 <a href={`/work/${c.slug}/`} class="text-link text-sm after:absolute after:inset-0 after:content-[''] group-hover:[text-decoration-thickness:2px] xl:ml-auto">Read the {c.client} case study</a>
               </div>
             </div>
             {said && (
-              <figure class="relative z-10 mt-6 max-w-xl">
+              <figure class="relative z-10 mt-8 max-w-xl">
                 <blockquote><Text>“{said.quote}”</Text></blockquote>
-                <figcaption class="mt-3">
+                <figcaption class="mt-5">
                   <Text size="sm"><span class="font-semibold">{said.name}</span>, {said.role}, {said.company}</Text>
                 </figcaption>
               </figure>
@@ -253,7 +253,7 @@ const faqSchema = {
   </section>
 
   <!-- ═══ PROCESS: three columns, plain numerals ═══ -->
-  <section class="border-t border-ink bg-paper py-20 md:py-28">
+  <section class="border-t border-ink bg-paper py-20 md:py-36">
     <Container>
       <Heading size="lg" class="max-w-[18ch]">{process.heading}</Heading>
       <ol class="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-0">
@@ -261,7 +261,7 @@ const faqSchema = {
           <li class="md:border-l md:border-ink md:px-8 md:first:border-l-0 md:first:pl-0">
             <span aria-hidden="true" class="block font-heading text-6xl font-extrabold leading-none tracking-[-0.05em] [font-stretch:110%]">{i + 1}</span>
             <Heading as="h3" size="md" class="mt-6">{s.title}</Heading>
-            <Text class="mt-3 max-w-xs">{s.body}</Text>
+            <Text class="mt-4 max-w-xs">{s.body}</Text>
           </li>
         ))}
       </ol>
@@ -269,7 +269,7 @@ const faqSchema = {
   </section>
 
   <!-- ═══ ABOUT: circle portrait on an orange disc ═══ -->
-  <section id="about" class="scroll-mt-20 border-t border-ink bg-paper py-20 md:py-32">
+  <section id="about" class="scroll-mt-20 border-t border-ink bg-paper py-20 md:py-40">
     <Container class="grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
       <div class="relative mx-auto w-full max-w-sm lg:col-span-5 lg:mx-0 lg:max-w-md">
         <div aria-hidden="true" class="absolute right-0 top-[8%] aspect-square w-[78%] rounded-full bg-signal"></div>
@@ -277,7 +277,7 @@ const faqSchema = {
       </div>
       <div class="lg:col-span-6 lg:col-start-7">
         <Heading size="lg" class="max-w-[14ch]">{about.heading}</Heading>
-        <div class="mt-8 space-y-4">
+        <div class="mt-8 space-y-6">
           {paras(about.body).map((p) => <Text size="lg">{p}</Text>)}
         </div>
         <div class="mt-10 flex flex-wrap gap-4">
@@ -292,7 +292,7 @@ const faqSchema = {
 
   <!-- ═══ JOURNAL ═══ -->
   {recentPosts.length > 0 && (
-    <section id="journal" class="scroll-mt-20 border-t border-ink bg-paper py-20 md:py-28">
+    <section id="journal" class="scroll-mt-20 border-t border-ink bg-paper py-20 md:py-36">
       <Container>
         <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Heading size="lg" class="max-w-[16ch]">{journal.heading}</Heading>
@@ -324,14 +324,14 @@ const faqSchema = {
   )}
 
   <!-- ═══ FAQ: kept in full, it is the FAQ-schema and AI-answer surface ═══ -->
-  <section id="faq" class="scroll-mt-20 border-t border-ink bg-paper py-20 md:py-28">
+  <section id="faq" class="scroll-mt-20 border-t border-ink bg-paper py-20 md:py-36">
     <Container class="grid gap-12 lg:grid-cols-12 lg:gap-6">
       <div class="lg:col-span-4">
         <Heading size="lg">{faqIntro.heading}</Heading>
       </div>
       <dl class="lg:col-span-7 lg:col-start-6">
         {faq.map((f) => (
-          <div class="grid gap-3 border-t border-ink py-8 last:border-b md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-8">
+          <div class="grid gap-4 border-t border-ink py-10 last:border-b md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:gap-12 md:py-12">
             <dt><Heading as="h3" size="sm">{f.q}</Heading></dt>
             <dd><Text>{f.a}</Text></dd>
           </div>
@@ -341,7 +341,7 @@ const faqSchema = {
   </section>
 
   <!-- ═══ CLOSING: full orange band, thin arrow, form on paper ═══ -->
-  <section id="contact" class="scroll-mt-20 bg-signal py-20 text-ink md:py-28">
+  <section id="contact" class="scroll-mt-20 bg-signal py-20 text-ink md:py-36">
     <Container class="grid gap-14 lg:grid-cols-12 lg:gap-6">
       <div class="lg:col-span-6">
         <Heading size="xl" tone="onAccent" class="max-w-[11ch]">{cta.heading}</Heading>

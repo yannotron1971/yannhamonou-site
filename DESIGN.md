@@ -14,25 +14,25 @@ typography:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(3.25rem, 7.6vw, 7rem)"
     fontWeight: 800
-    lineHeight: 0.95
+    lineHeight: 1
     letterSpacing: "-0.035em"
     fontVariation: "wdth 110"
   headline:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(2.125rem, 4vw, 3.5rem)"
     fontWeight: 800
-    lineHeight: 0.95
+    lineHeight: 1.04
     letterSpacing: "-0.035em"
   title:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
     fontSize: "clamp(1.5rem, 2.4vw, 2rem)"
     fontWeight: 800
-    lineHeight: 1.05
+    lineHeight: 1.12
   body:
     fontFamily: "JetBrains Mono, ui-monospace, Menlo, monospace"
     fontSize: "0.9375rem"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.75
     letterSpacing: "-0.01em"
   label:
     fontFamily: "JetBrains Mono, ui-monospace, Menlo, monospace"
@@ -81,6 +81,8 @@ As built on 25 November 2026. Tokens live in `src/styles/global.css`, which wins
 A Swiss poster printed on light paper. Heavy Archivo headlines, one orange, black-and-white photographs of north-east Scotland, sharp corners and 1px ink hairlines. The orange disc is the only ornament: a sun behind Marischal College on the homepage, a half-sun on the horizon of inner pages, and a disc overlapping a circular photo elsewhere. It works by being rare: a list of rows shares one disc.
 
 Pages are stacks of full-width bands separated by hairlines. Paper is the default ground, stone marks a statement, and most pages close on a full orange band with one action. Content sits in a 1360px container with 20, 32 or 40px side padding, on a 12-column grid from 1024px.
+
+**Spacing:** bands take 80px top and bottom on phones and 144px from 768px (160px for the main homepage bands). Service rows take 40px and 56px, FAQ rows 40px and 48px. Titles sit 16px above their text. Give new sections the same room.
 
 **Key Characteristics:**
 - One accent colour, used flat.
@@ -134,11 +136,12 @@ Near-monochrome, with a single saturated orange.
 - **Headline** (800, `text-5xl`): section h2s and long h1s.
 - **Title** (800, `text-3xl` or `text-2xl`): rows, plates, FAQ questions.
 - **Figure** (900, `text-6xl` to `text-9xl`, signal): results.
-- **Body** (400, 15px; lead 17px): keep paragraphs near `max-w-xl`, because mono runs wide. Long-form copy caps at 68ch.
+- **Body** (400, 15px; lead 17px): keep paragraphs near `max-w-xl`, because mono runs wide. Long-form copy caps at 68ch and runs at 1.8.
 - **Label** (500, 13px): sentence case by default. `Tag.astro` sets uppercase for real facts such as place.
 
 ### Named Rules
 **The Sentence Case Rule.** Headings are in sentence case.
+**The Line Height Rule.** Tailwind's `text-*` classes carry their own line height and beat `.t-body` and `.t-heading`. Set line heights through the `--text-*--line-height` tokens in `global.css`.
 **The Tight Heading Rule.** Headings sit at -0.035em. Large figures go to -0.05em and no further.
 
 ## 4. Elevation
