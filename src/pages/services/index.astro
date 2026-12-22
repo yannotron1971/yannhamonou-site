@@ -1,7 +1,7 @@
 ---
 /* Services index, Signal Poster layout: the homepage's numbered service rows
-   (numeral, title, thin arrow, circle photo meeting an orange disc), then the
-   orange closing band. Copy comes from the Keystatic services collection. */
+   (numeral, title, thin arrow, circle photo) sharing one travelling orange disc,
+   then the orange closing band. Copy comes from the Keystatic services collection. */
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Container from '../../components/ui/Container.astro';
@@ -28,10 +28,11 @@ const audit = await getMarketingAudit();
     lede="Integrated B2B marketing — from strategy to execution. Every service is built around a single outcome: qualified leads and sustainable growth."
   />
 
-  <!-- ═══ SERVICES: numeral, title, thin arrow, circle photo meeting an orange disc ═══ -->
+  <!-- ═══ SERVICES: numeral, title, thin arrow, circle photo. One orange disc for the
+       whole list: it sits in the first row and signal-motion.ts moves it ═══ -->
   <section class="bg-paper">
-    <ol class="border-b border-ink">
-      {services.map((s) => {
+    <ol data-travel class="border-b border-ink">
+      {services.map((s, i) => {
         const img = serviceImages[s.slug];
         return (
           <li class="border-t border-ink first:border-t-0">
@@ -47,8 +48,14 @@ const audit = await getMarketingAudit();
                 <Icon name="arrow-right" stroke={1} class="hidden size-14 transition-transform duration-300 group-hover:translate-x-2 md:col-span-2 md:block md:justify-self-center lg:size-16" />
                 {img && (
                   <div class="relative col-span-2 flex w-40 items-center sm:w-48 md:col-span-3 md:w-full md:max-w-[15rem] md:justify-self-end">
-                    <CircleImage src={img.src} alt={img.alt} imgClass={img.imgClass} class="relative z-0 w-[58%]" />
-                    <div aria-hidden="true" class="service-disc relative z-10 -ml-[16%] aspect-square w-[58%] rounded-full bg-signal mix-blend-multiply"></div>
+                    <div data-travel-stop class="w-[58%]">
+                      <CircleImage src={img.src} alt={img.alt} imgClass={img.imgClass} />
+                    </div>
+                    {i === 0 && (
+                      <div aria-hidden="true" class="travel-disc pointer-events-none absolute left-0 top-0 z-10 aspect-square w-[58%] mix-blend-multiply">
+                        <span class="block size-full rounded-full bg-signal"></span>
+                      </div>
+                    )}
                   </div>
                 )}
               </Container>

@@ -154,7 +154,7 @@ Flat. Depth comes from hairlines, ground changes and the overlap of photo and di
 - **Label:** "Book a free consultation" for links to the enquiry form, and "Request my consultation" to submit it. "Book a call" is the short form in the phone header. Audit offers keep their own audit label.
 
 ### Cards / Containers
-- **Service row:** numeral, title, thin arrow, circular photo. The row turns stone on hover. On the homepage the six rows share one travelling disc; on `/services/` each row still has its own.
+- **Service row:** numeral, title, thin arrow, circular photo. The row turns stone on hover. The rows share one travelling disc, on the homepage and on `/services/`.
 - **Case plate** (homepage proof): image, orange figure, caption, hairline, client name and a link stretched over the plate. A matching quote sits above that link so it stays selectable. Product diagrams are multiplied onto stone.
 - **Journal card:** 3:2 greyscale cover, category, title.
 
@@ -175,8 +175,7 @@ Headline and lede on the left. On the right, a circular photo with a disc, or th
 - **Hero entrance:** CSS, once on load.
 - **Hero sun:** one scroll-linked moment per page. It sinks behind Marischal College on the homepage and below the horizon on inner pages without a photo. The wrapper moves, with a linear scrub.
 - **Reading progress** (`ReadingProgress.astro`): on journal posts, a small sun travels along the header line while the article is being read.
-- **Travelling disc** (homepage service rows, `data-travel`): one disc glides to the row that is pointed at or has keyboard focus, 500ms, and eclipses its photo. It stays on the last row. Without a mouse it steps to the row crossing the middle of the screen; it never tracks the scroll. Under reduced motion it changes row without gliding.
-- **Service rows on `/services/`:** the disc eclipses its photo on hover (mouse) or keyboard focus, 450ms in and 300ms out.
+- **Travelling disc** (service rows on the homepage and `/services/`, `data-travel`): one disc glides to the row that is pointed at or has keyboard focus, 500ms, and eclipses its photo. It stays on the last row. Without a mouse it steps to the row crossing the middle of the screen; it never tracks the scroll. Under reduced motion it changes row without gliding.
 - **Count-up:** `data-count` figures, once, when fully in view.
 - Nothing is hidden waiting for a script, nothing reveals on scroll, and nothing loops. All movement is off under `prefers-reduced-motion`.
 
