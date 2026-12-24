@@ -57,6 +57,8 @@ const description = 'Google Ads for one roofing firm in Aberdeen and Aberdeenshi
 <div><p class="fig">£1,000</p><h2>for your first month, ads included</h2><p>£500 to me, setup included. £500 on ads, paid straight to Google. After that, it's £500 a month to me, plus at least £500 a month on ads.</p><p><strong>Stop at the end of any month.</strong> One month should give you an idea of whether the phone rings. Winning the jobs can take longer.</p></div>
 </div></section>
 
+<img class="roof" src="/images/roofers/slate-roof-2000.webp" srcset="/images/roofers/slate-roof-1000.webp 1000w, /images/roofers/slate-roof-2000.webp 2000w" sizes="(max-width:600px) 640px, 100vw" width="2000" height="682" loading="lazy" decoding="async" alt="Blue-grey slate roof with two granite chimneys">
+
 <section class="me"><div class="wrap">
 <img src="/images/signal/portrait-yann.webp" loading="lazy" decoding="async" width="600" height="600" alt="Yann Hamonou">
 <div>
@@ -113,6 +115,7 @@ h1{font-size:clamp(40px,6.3vw,76px);line-height:.98;letter-spacing:-.025em;color
 .nums h2{font-size:22px;line-height:1.2;color:var(--ink);margin:28px 0 12px}
 .nums p+p{margin-top:10px}
 .nums strong{color:var(--ink);font-weight:600}
+.roof{display:block;width:100%;height:clamp(240px,34vw,560px);object-fit:cover;object-position:50% 20%;border-top:1.5px solid var(--ink)}
 .me{background:var(--ink);color:#DAD9D2}
 .me .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}
 .me img{display:block;width:100%;height:auto;filter:grayscale(1)}
@@ -128,6 +131,7 @@ footer .wrap{padding-top:18px;padding-bottom:22px;font-size:14px;display:flex;fl
 @media(max-width:600px){
 .wrap{padding:0 20px}.nums .wrap{grid-template-columns:minmax(0,1fr)}
 .nums .wrap>div{padding:36px 0}.nums .wrap>div+div{border-left:0;border-top:1.5px solid var(--ink);padding-left:0}
+.roof{object-position:10% 20%}
 .fig{font-size:84px}.act .btn{flex:1 1 100%;text-align:center}
 }
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:var(--ink);padding:12px}
