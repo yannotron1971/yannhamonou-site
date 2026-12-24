@@ -1,0 +1,134 @@
+---
+/* Landing page for a one-roofer Google Ads test. The link goes out by text
+   after a phone call, so the page is noindex and left out of the menu, the
+   sitemap (astro.config.mjs) and the llms files. It stands alone: no site nav,
+   and no analytics, so no cookie banner covers the call button on a phone. */
+export const prerender = true;
+const title = 'Google Ads for one Aberdeen roofing firm | Yann Hamonou';
+const description = 'Google Ads for one roofing firm in Aberdeen and Aberdeenshire. £1,000 for the first month, ads included. Stop at the end of any month.';
+---
+
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href={new URL('/roofers/', Astro.site)} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={new URL('/roofers/', Astro.site)} />
+<meta property="og:image" content={new URL('/og-default.png', Astro.site)} />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="mark" href="/">Yann<i>.</i>Hamonou</a><a href="tel:+447853455816">07853 455816</a></div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Get more calls for the roofing jobs you want</h1>
+<p class="lead">I'll run Google Ads for one roofing firm in Aberdeen and Aberdeenshire. While you're a client, I won't take on another. You pick the jobs and the area.</p>
+<div class="act"><a class="btn" href="tel:+447853455816">Call 07853 455816</a><a class="btn alt" href="sms:+447853455816">Text me</a></div>
+</div>
+<figure class="show" style="margin:0">
+<div class="phone"><div class="screen">
+<div class="q">roofers aberdeen</div>
+<div class="sp">Sponsored</div>
+<div class="biz"><i></i><span><b>Your Roofing Firm</b>your website</span></div>
+<div class="ttl">Slate Repairs and Re-roofs in Aberdeen</div>
+<div>Local slaters. Ring for a free quote.</div>
+<div class="callrow">Call now</div>
+<div class="ghost"><span style="width:45%"></span><span style="width:88%"></span><span style="width:70%"></span></div>
+</div></div>
+<figcaption class="cap">Example ad. Yours would show your firm, your jobs and your area.</figcaption>
+</figure>
+</div></section>
+
+<section class="nums"><div class="wrap">
+<div><p class="fig">1,900</p><h2>searches a month for "roofers aberdeen"</h2><p>That's Google's estimate for the whole UK, including similar searches. An ad can put your firm in front of some of those people.</p></div>
+<div><p class="fig">£1,000</p><h2>for your first month, ads included</h2><p>£500 to me, setup included. £500 on ads, paid straight to Google. After that, it's £500 a month to me, plus at least £500 a month on ads.</p><p><strong>Stop at the end of any month.</strong> One month should give you an idea of whether the phone rings. Winning the jobs can take longer.</p></div>
+</div></section>
+
+<section class="me"><div class="wrap">
+<img src="/images/signal/portrait-yann.webp" loading="lazy" decoding="async" width="600" height="600" alt="Yann Hamonou">
+<div>
+<h2>I'm Yann. You deal with me, and if I don't think ads will pay for you, I'll say so.</h2>
+<p>Before you pay anything, I'll show you what people search for and what a click is likely to cost.</p>
+<p>I'm based in Stonehaven and run Google Ads for a software and training company.</p>
+<div class="act"><a class="btn" href="tel:+447853455816">Call 07853 455816</a><a class="btn alt" href="sms:+447853455816">Text me</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><span>Yann Hamonou, Stonehaven, Aberdeenshire</span><a href="/privacy/">Privacy policy</a></div></footer>
+</body>
+</html>
+
+<style is:global>
+:root{color-scheme:light;--accent:#FF4F1A;--ink:#111111;--muted:#4A4A46;--stone:#F0EFEA;--line:#D6D5CE;
+--display:Archivo,"Arial Black",sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--muted);font:17px/1.55 var(--mono);overflow-x:clip}
+a{color:inherit}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,.fig,.btn,.mark{font-family:var(--display);font-stretch:110%;font-weight:800}
+h1,h2,p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.top{position:relative;z-index:2}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;color:var(--ink)}
+.mark{font-size:21px;text-decoration:none}.mark i{font-style:normal;color:var(--accent)}
+.top a:last-child{font-weight:600;font-size:15px;white-space:nowrap;padding:12px 0}
+.hero{overflow:clip;border-bottom:1.5px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;min-height:600px}
+h1{font-size:clamp(40px,6.3vw,76px);line-height:.98;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.lead{font-size:18px;margin:24px 0 30px;max-width:42ch}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;font-size:19px;line-height:1.2;text-decoration:none;padding:17px 24px;background:var(--accent);color:var(--ink);border:2px solid var(--accent)}
+.btn.alt{background:none;color:inherit;border-color:currentColor}
+.hero .alt{color:var(--ink)}
+.btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.show{position:relative;align-self:end;padding-top:24px}
+.show::before{content:"";position:absolute;z-index:0;width:620px;aspect-ratio:1;border-radius:50%;background:var(--accent);left:50%;top:70px;transform:translateX(-46%)}
+.phone{position:relative;z-index:1;width:min(330px,100%);margin:0 auto;background:var(--ink);border-radius:38px 38px 0 0;padding:12px 12px 0}
+.screen{background:#fff;border-radius:28px 28px 0 0;padding:26px 18px 0;color:#222;font:15px/1.45 system-ui,sans-serif}
+.q{border:1px solid #cfcfcf;border-radius:24px;padding:11px 16px;color:#111;margin-bottom:18px}
+.sp{font-weight:700;color:#111;margin-bottom:8px}
+.biz{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.3;margin-bottom:8px}
+.biz b{display:block;font-size:14px;color:#111}
+.biz i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--stone);border:1px solid var(--line)}
+.ttl{font-size:20px;line-height:1.25;color:#1a3fb0;margin-bottom:6px}
+.callrow{border-top:1px solid #ddd;margin-top:14px;padding:13px 0;font-weight:600;color:#1a3fb0}
+.ghost{border-top:8px solid #eee;margin:0 -18px;padding:18px 18px 30px}
+.ghost span{display:block;height:11px;background:#e9e9e7;margin-bottom:10px}
+.cap{position:relative;z-index:1;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:10px 14px;margin:0 auto;width:min(330px,100%)}
+.nums .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.nums .wrap>div{padding:52px 44px 56px 0}
+.nums .wrap>div+div{border-left:1.5px solid var(--ink);padding-left:44px;padding-right:0}
+.fig{font-size:clamp(64px,9.6vw,122px);line-height:.92;letter-spacing:-.04em;color:var(--accent)}
+.nums h2{font-size:22px;line-height:1.2;color:var(--ink);margin:28px 0 12px}
+.nums p+p{margin-top:10px}
+.nums strong{color:var(--ink);font-weight:600}
+.me{background:var(--ink);color:#DAD9D2}
+.me .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:64px}
+.me img{display:block;width:100%;height:auto;filter:grayscale(1)}
+.me h2{font-size:clamp(28px,3.9vw,46px);line-height:1.05;letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.me p{margin:18px 0 0;max-width:52ch}.me .act{margin-top:30px}
+.me .btn:hover{background:#fff;color:var(--ink);border-color:#fff}
+footer .wrap{padding-top:18px;padding-bottom:22px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media(max-width:800px){
+.hero .wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:26px}
+.me .wrap{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:40px;padding-bottom:44px}
+.me img{max-width:360px}
+}
+@media(max-width:600px){
+.wrap{padding:0 20px}.nums .wrap{grid-template-columns:minmax(0,1fr)}
+.nums .wrap>div{padding:36px 0}.nums .wrap>div+div{border-left:0;border-top:1.5px solid var(--ink);padding-left:0}
+.fig{font-size:84px}.act .btn{flex:1 1 100%;text-align:center}
+}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:var(--ink);padding:12px}
+</style>

@@ -21,9 +21,10 @@ export default defineConfig({
   // CMS looked installed and was unusable. React is here for that UI only;
   // no page component on the site uses it.
   integrations: [react(), keystatic(), sitemap({
-    // The concept pages are noindex; a sitemap should not list them.
+    // The concept pages and /roofers/ are noindex; a sitemap should not list them.
     filter: (page) =>
       !/\/work\/web\/(sparehand|keelson|emberline|solar-system)/.test(page) &&
+      !/\/roofers\/?$/.test(page) &&
       (auditPublished || !/\/services\/marketing-audit\/?$/.test(page)),
   }),
   // Click-to-comment review notes. Dev server only; adds nothing to builds.
